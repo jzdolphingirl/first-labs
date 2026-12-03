@@ -1,26 +1,36 @@
 import tkinter as tk
+from tkinter import ttk
 
+def button_func():
+    print("hello")
+
+#create a window
 window = tk.Tk()
-window.title("Draft")
+window.title("Window and Widgets")
+window.geometry("800x500")
 
-def add_to_list(event=None):
-    text = entry.get()
-    if text:
-        text_list.insert(tk.END, text)
-        entry.delete(0, tk.END)
+#create text - multi-line text input
+text = tk.Text(window)
+text.pack() #pack places it on the middle top
 
-Leaderboard = tk.Frame(window)
-Leaderboard.grid(row=0, column=0)
+##ttk label - text
+label = ttk.Label(window, text = "This is a test")
+label.pack()
 
-entry = tk.Entry(Leaderboard)
-entry.grid(row=0, column=0)
+#ttk entry - single line of text input
+entry = ttk.Entry(window)
+entry.pack()
 
-entry.bind("<Return>", add_to_list)
+#ttk button
+button = ttk.Button(window, text = "a button", command = button_func)
+button.pack()
 
-entry_btn = tk.Button(Leaderboard, text="Add", command=add_to_list)
-entry_btn.grid(row=0, column=1)
+#add one more text label and a button with a function that prints "hello"
+#the label should say my label
+label1 = ttk.Label(window, text="my label")
+label1.pack()
+button1 = ttk.Button(window, text="Click me to print hello", command = button_func)
+button1.pack()
 
-text_list=tk.Listbox(Leaderboard)
-text_list.grid(row=1, column=0)
-
+#run
 window.mainloop()
