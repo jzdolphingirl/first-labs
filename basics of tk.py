@@ -8,6 +8,11 @@ def button_func():
     #update the label
     #Label.config(text = "some other text")
     Label["text"] = Entry.get()
+    Entry["state"] = "disabled"
+
+def newButton_func():
+    Label["text"] = "some text"
+    Entry["state"] = "enabled"
 
 #window
 window = tk.Tk()
@@ -22,6 +27,9 @@ Entry.pack()
 
 Button = ttk.Button(window, text = "click me!", command = button_func)
 Button.pack()
+
+newButton = ttk.Button(window, text = "no, click me!", command = newButton_func)
+newButton.pack()
 
 #run
 window.mainloop()
