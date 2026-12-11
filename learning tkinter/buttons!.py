@@ -37,5 +37,29 @@ radio2 = ttk.Radiobutton(window, text = "Radiobutton 2", value = 2, variable = r
 radio2.pack()
 
 
+exradio_var = tk.StringVar()
+exradio1 = ttk.Radiobutton(window, 
+                           text = "Radio A", 
+                           value = "A", 
+                           variable = exradio_var, 
+                           command = lambda: [print(excheck_var.get()), excheck_var.set(False)])
+
+exradio1.pack()
+exradio2 = ttk.Radiobutton(window, 
+                           text = "Radio B", 
+                           value = "B", 
+                           variable = exradio_var,
+                           command = lambda: [print(excheck_var.get()), excheck_var.set(False)])
+exradio2.pack()
+
+excheck_var = tk.BooleanVar()
+excheck = ttk.Checkbutton(window, 
+                          text = "checkbox", 
+                          command = lambda: print(exradio_var.get()),
+                          variable = excheck_var)
+excheck.pack()
+
+
+
 #run
 window.mainloop()
